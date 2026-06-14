@@ -1,0 +1,407 @@
+{"event": "Root endpoint called", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.1", "path": "/", "level": "info", "timestamp": "2026-03-08T20:18:09.380728Z", "filename": "main.py", "lineno": 118, "func_name": "read_root"}
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.1", "process_time": 11.214661, "path": "/", "level": "info", "timestamp": "2026-03-08T20:18:09.381487Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+{"event": "Client error", "method": "GET", "request_id": "unknown", "status_code": 401, "client_ip": "172.20.0.7", "process_time": 38.59507, "path": "/api/v1/users/3", "level": "warning", "timestamp": "2026-03-08T20:18:14.060835Z", "filename": "main.py", "lineno": 81, "func_name": "structlog_logging_middleware"}
+{"event": "Client error", "method": "POST", "request_id": "unknown", "status_code": 401, "client_ip": "172.20.0.7", "process_time": 129.02006, "path": "/api/v1/auth/refresh", "level": "warning", "timestamp": "2026-03-08T20:18:14.199007Z", "filename": "main.py", "lineno": 81, "func_name": "structlog_logging_middleware"}
+{"event": "Client error", "method": "GET", "request_id": "unknown", "status_code": 401, "client_ip": "172.20.0.7", "process_time": 27.623445, "path": "/api/v1/news/", "level": "warning", "timestamp": "2026-03-08T20:18:14.236405Z", "filename": "main.py", "lineno": 81, "func_name": "structlog_logging_middleware"}
+select pg_catalog.version()
+[raw sql] ()
+select current_schema()
+[raw sql] ()
+show standard_conforming_strings
+[raw sql] ()
+BEGIN (implicit)
+SELECT users.id, users.name, users.email, users.hashed_password, users.role, users.registered_at, users.avatar_url 
+FROM users 
+WHERE users.email = $1::VARCHAR
+[generated in 0.00055s] ('admin@example.com',)
+{"event": "Request processed", "method": "POST", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 339.934126, "path": "/api/v1/auth/login", "level": "info", "timestamp": "2026-03-08T20:18:53.500327Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"user_id": "3", "event": "User not in cache, fetching from DB", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/users/3", "level": "info", "timestamp": "2026-03-08T20:18:53.507391Z", "filename": "user_service.py", "lineno": 28, "func_name": "get_by_id"}
+BEGIN (implicit)
+SELECT users.id, users.name, users.email, users.hashed_password, users.role, users.registered_at, users.avatar_url 
+FROM users 
+WHERE users.id = $1::INTEGER
+[generated in 0.00047s] (3,)
+{"user_id": "3", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/users/3", "level": "info", "timestamp": "2026-03-08T20:18:53.535336Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 41.002814, "path": "/api/v1/users/3", "level": "info", "timestamp": "2026-03-08T20:18:53.546847Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"user_id": "3", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:18:53.561921Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+BEGIN (implicit)
+SELECT news.id, news.title, news.content, news.published_at, news.cover_image_url, news.author_id 
+FROM news ORDER BY news.id 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+[generated in 0.00077s] (100, 0)
+SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.hashed_password AS users_hashed_password, users.role AS users_role, users.registered_at AS users_registered_at, users.avatar_url AS users_avatar_url 
+FROM users 
+WHERE users.id IN ($1::INTEGER)
+[generated in 0.00068s] (1,)
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 26.880407, "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:18:53.586850Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"user_id": "3", "event": "User found in cache", "method": "POST", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:19:58.303521Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+BEGIN (implicit)
+INSERT INTO news (title, content, published_at, cover_image_url, author_id) VALUES ($1::VARCHAR, $2::JSON, now(), $3::VARCHAR, $4::INTEGER) RETURNING news.id, news.published_at
+[generated in 0.00076s] ('asdf', '{"body": "asd"}', None, 3)
+COMMIT
+BEGIN (implicit)
+SELECT news.id, news.title, news.content, news.published_at, news.cover_image_url, news.author_id 
+FROM news 
+WHERE news.id = $1::INTEGER
+[generated in 0.00053s] (2,)
+SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.hashed_password AS users_hashed_password, users.role AS users_role, users.registered_at AS users_registered_at, users.avatar_url AS users_avatar_url 
+FROM users 
+WHERE users.id IN ($1::INTEGER)
+[cached since 62.43s ago] (3,)
+{"news_id": "2", "event": "Task sent for new news notification", "method": "POST", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:19:58.395430Z", "filename": "news_service.py", "lineno": 48, "func_name": "create_news"}
+{"event": "Request processed", "method": "POST", "request_id": "unknown", "status_code": 201, "client_ip": "172.20.0.7", "process_time": 101.908081, "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:19:58.396331Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"user_id": "3", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:19:58.405724Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+BEGIN (implicit)
+SELECT news.id, news.title, news.content, news.published_at, news.cover_image_url, news.author_id 
+FROM news ORDER BY news.id 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+[cached since 62.52s ago] (100, 0)
+SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.hashed_password AS users_hashed_password, users.role AS users_role, users.registered_at AS users_registered_at, users.avatar_url AS users_avatar_url 
+FROM users 
+WHERE users.id IN ($1::INTEGER, $2::INTEGER)
+[cached since 62.51s ago] (1, 3)
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 9.459525, "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:19:58.413208Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"user_id": "3", "event": "User found in cache", "method": "POST", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:20:08.240210Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+BEGIN (implicit)
+INSERT INTO news (title, content, published_at, cover_image_url, author_id) VALUES ($1::VARCHAR, $2::JSON, now(), $3::VARCHAR, $4::INTEGER) RETURNING news.id, news.published_at
+[cached since 8.733s ago] ('qqqww', '{"body": "qwwewe"}', None, 3)
+COMMIT
+BEGIN (implicit)
+SELECT news.id, news.title, news.content, news.published_at, news.cover_image_url, news.author_id 
+FROM news 
+WHERE news.id = $1::INTEGER
+[cached since 8.719s ago] (3,)
+SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.hashed_password AS users_hashed_password, users.role AS users_role, users.registered_at AS users_registered_at, users.avatar_url AS users_avatar_url 
+FROM users 
+WHERE users.id IN ($1::INTEGER)
+[cached since 71.15s ago] (3,)
+{"news_id": "3", "event": "Task sent for new news notification", "method": "POST", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:20:08.255828Z", "filename": "news_service.py", "lineno": 48, "func_name": "create_news"}
+{"event": "Request processed", "method": "POST", "request_id": "unknown", "status_code": 201, "client_ip": "172.20.0.7", "process_time": 19.103022, "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:20:08.256683Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"user_id": "3", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:20:08.266092Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+BEGIN (implicit)
+SELECT news.id, news.title, news.content, news.published_at, news.cover_image_url, news.author_id 
+FROM news ORDER BY news.id 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+[cached since 71.18s ago] (100, 0)
+SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.hashed_password AS users_hashed_password, users.role AS users_role, users.registered_at AS users_registered_at, users.avatar_url AS users_avatar_url 
+FROM users 
+WHERE users.id IN ($1::INTEGER, $2::INTEGER)
+[cached since 71.17s ago] (1, 3)
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 8.844758, "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:20:08.272397Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"event": "Root endpoint called", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.1", "path": "/", "level": "info", "timestamp": "2026-03-08T20:21:32.885028Z", "filename": "main.py", "lineno": 118, "func_name": "read_root"}
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.1", "process_time": 1.346939, "path": "/", "level": "info", "timestamp": "2026-03-08T20:21:32.886004Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+{"error": "This is a test error for Hawk!", "exc_info": true, "event": "Request failed", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.1", "path": "/error_test", "level": "error", "timestamp": "2026-03-08T20:21:54.096603Z", "filename": "main.py", "lineno": 90, "func_name": "structlog_logging_middleware"}
+  + Exception Group Traceback (most recent call last):
+  |   File "/usr/local/lib/python3.11/site-packages/starlette/_utils.py", line 81, in collapse_excgroups
+  |     yield
+  |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 192, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "/usr/local/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 783, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/app/app/main.py", line 72, in structlog_logging_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 168, in call_next
+    |     raise app_exc from app_exc.__cause__ or app_exc.__context__
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 191, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "/usr/local/lib/python3.11/contextlib.py", line 158, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/_utils.py", line 87, in collapse_excgroups
+    |     raise exc
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 193, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/app/app/main.py", line 55, in hawk_exception_middleware
+    |     raise e
+    |   File "/app/app/main.py", line 46, in hawk_exception_middleware
+    |     return await call_next(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 168, in call_next
+    |     raise app_exc from app_exc.__cause__ or app_exc.__context__
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 130, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 116, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 670, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 326, in run_endpoint_function
+    |     return await run_in_threadpool(dependant.call, **values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/usr/local/lib/python3.11/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    |     return await anyio.to_thread.run_sync(func)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/usr/local/lib/python3.11/site-packages/anyio/to_thread.py", line 63, in run_sync
+    |     return await get_async_backend().run_sync_in_worker_thread(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/usr/local/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    |     return await future
+    |            ^^^^^^^^^^^^
+    |   File "/usr/local/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    |     result = context.run(func, *args)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/app/app/main.py", line 124, in trigger_error
+    |     raise ValueError("This is a test error for Hawk!")
+    | ValueError: This is a test error for Hawk!
+    +------------------------------------
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/app/main.py", line 72, in structlog_logging_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/local/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_utils.py", line 87, in collapse_excgroups
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/main.py", line 55, in hawk_exception_middleware
+    raise e
+  File "/app/app/main.py", line 46, in hawk_exception_middleware
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 116, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 670, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 326, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/anyio/to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/main.py", line 124, in trigger_error
+    raise ValueError("This is a test error for Hawk!")
+ValueError: This is a test error for Hawk!
+{"user_id": "3", "event": "User not in cache, fetching from DB", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/comments/", "level": "info", "timestamp": "2026-03-08T20:24:39.424294Z", "filename": "user_service.py", "lineno": 28, "func_name": "get_by_id"}
+BEGIN (implicit)
+SELECT users.id, users.name, users.email, users.hashed_password, users.role, users.registered_at, users.avatar_url 
+FROM users 
+WHERE users.id = $1::INTEGER
+[cached since 333.1s ago] (3,)
+{"user_id": "3", "event": "User not in cache, fetching from DB", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/1", "level": "info", "timestamp": "2026-03-08T20:24:39.431539Z", "filename": "user_service.py", "lineno": 28, "func_name": "get_by_id"}
+SELECT comments.id, comments.text, comments.created_at, comments.news_id, comments.author_id 
+FROM comments ORDER BY comments.id 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+[generated in 0.00065s] (1000, 0)
+BEGIN (implicit)
+SELECT users.id, users.name, users.email, users.hashed_password, users.role, users.registered_at, users.avatar_url 
+FROM users 
+WHERE users.id = $1::INTEGER
+[cached since 333.2s ago] (3,)
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 1656.724063, "path": "/api/v1/comments/", "level": "info", "timestamp": "2026-03-08T20:24:39.470869Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"news_id": "1", "event": "News not in cache, fetching from DB", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/1", "level": "info", "timestamp": "2026-03-08T20:24:39.484480Z", "filename": "news_service.py", "lineno": 25, "func_name": "get_by_id"}
+SELECT news.id, news.title, news.content, news.published_at, news.cover_image_url, news.author_id 
+FROM news 
+WHERE news.id = $1::INTEGER
+[cached since 270.7s ago] (1,)
+SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.hashed_password AS users_hashed_password, users.role AS users_role, users.registered_at AS users_registered_at, users.avatar_url AS users_avatar_url 
+FROM users 
+WHERE users.id IN ($1::INTEGER)
+[cached since 333.1s ago] (1,)
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 1689.411827, "path": "/api/v1/news/1", "level": "info", "timestamp": "2026-03-08T20:24:39.490637Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"user_id": "3", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:24:42.578422Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+BEGIN (implicit)
+SELECT news.id, news.title, news.content, news.published_at, news.cover_image_url, news.author_id 
+FROM news ORDER BY news.id 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+[cached since 335.1s ago] (100, 0)
+SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.hashed_password AS users_hashed_password, users.role AS users_role, users.registered_at AS users_registered_at, users.avatar_url AS users_avatar_url 
+FROM users 
+WHERE users.id IN ($1::INTEGER, $2::INTEGER)
+[cached since 335.1s ago] (1, 3)
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 11.755837, "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:24:42.587677Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"user_id": "3", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/comments/", "level": "info", "timestamp": "2026-03-08T20:24:43.163779Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+BEGIN (implicit)
+SELECT comments.id, comments.text, comments.created_at, comments.news_id, comments.author_id 
+FROM comments ORDER BY comments.id 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+[cached since 2.574s ago] (1000, 0)
+{"user_id": "3", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/2", "level": "info", "timestamp": "2026-03-08T20:24:43.168178Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+{"news_id": "2", "event": "News not in cache, fetching from DB", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/2", "level": "info", "timestamp": "2026-03-08T20:24:43.170010Z", "filename": "news_service.py", "lineno": 25, "func_name": "get_by_id"}
+BEGIN (implicit)
+SELECT news.id, news.title, news.content, news.published_at, news.cover_image_url, news.author_id 
+FROM news 
+WHERE news.id = $1::INTEGER
+[cached since 273.2s ago] (2,)
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 13.752101, "path": "/api/v1/comments/", "level": "info", "timestamp": "2026-03-08T20:24:43.174411Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.hashed_password AS users_hashed_password, users.role AS users_role, users.registered_at AS users_registered_at, users.avatar_url AS users_avatar_url 
+FROM users 
+WHERE users.id IN ($1::INTEGER)
+[cached since 335.7s ago] (3,)
+ROLLBACK
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 18.80077, "path": "/api/v1/news/2", "level": "info", "timestamp": "2026-03-08T20:24:43.179254Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"user_id": "3", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:24:44.234418Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+BEGIN (implicit)
+SELECT news.id, news.title, news.content, news.published_at, news.cover_image_url, news.author_id 
+FROM news ORDER BY news.id 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+[cached since 336.7s ago] (100, 0)
+SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.hashed_password AS users_hashed_password, users.role AS users_role, users.registered_at AS users_registered_at, users.avatar_url AS users_avatar_url 
+FROM users 
+WHERE users.id IN ($1::INTEGER, $2::INTEGER)
+[cached since 336.7s ago] (1, 3)
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 12.250065, "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:24:44.244798Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"user_id": "3", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/comments/", "level": "info", "timestamp": "2026-03-08T20:24:45.026650Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+BEGIN (implicit)
+SELECT comments.id, comments.text, comments.created_at, comments.news_id, comments.author_id 
+FROM comments ORDER BY comments.id 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+[cached since 4.436s ago] (1000, 0)
+{"user_id": "3", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/3", "level": "info", "timestamp": "2026-03-08T20:24:45.030150Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+{"news_id": "3", "event": "News not in cache, fetching from DB", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/3", "level": "info", "timestamp": "2026-03-08T20:24:45.032660Z", "filename": "news_service.py", "lineno": 25, "func_name": "get_by_id"}
+BEGIN (implicit)
+SELECT news.id, news.title, news.content, news.published_at, news.cover_image_url, news.author_id 
+FROM news 
+WHERE news.id = $1::INTEGER
+[cached since 275.1s ago] (3,)
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 10.866939, "path": "/api/v1/comments/", "level": "info", "timestamp": "2026-03-08T20:24:45.034860Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.hashed_password AS users_hashed_password, users.role AS users_role, users.registered_at AS users_registered_at, users.avatar_url AS users_avatar_url 
+FROM users 
+WHERE users.id IN ($1::INTEGER)
+[cached since 337.5s ago] (3,)
+ROLLBACK
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 15.951716, "path": "/api/v1/news/3", "level": "info", "timestamp": "2026-03-08T20:24:45.039826Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"user_id": "3", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/3", "level": "info", "timestamp": "2026-03-08T20:25:08.163579Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+{"user_id": "3", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/users/3", "level": "info", "timestamp": "2026-03-08T20:25:08.166661Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+{"news_id": "3", "event": "News found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/3", "level": "info", "timestamp": "2026-03-08T20:25:08.167861Z", "filename": "news_service.py", "lineno": 21, "func_name": "get_by_id"}
+{"user_id": "3", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/users/3", "level": "info", "timestamp": "2026-03-08T20:25:08.168806Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 21.874216, "path": "/api/v1/news/3", "level": "info", "timestamp": "2026-03-08T20:25:08.169775Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 17.123016, "path": "/api/v1/users/3", "level": "info", "timestamp": "2026-03-08T20:25:08.170854Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+{"user_id": "3", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/comments/", "level": "info", "timestamp": "2026-03-08T20:25:08.172652Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+BEGIN (implicit)
+SELECT comments.id, comments.text, comments.created_at, comments.news_id, comments.author_id 
+FROM comments ORDER BY comments.id 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+[cached since 27.58s ago] (1000, 0)
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 28.172662, "path": "/api/v1/comments/", "level": "info", "timestamp": "2026-03-08T20:25:08.177084Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+BEGIN (implicit)
+SELECT users.id, users.name, users.email, users.hashed_password, users.role, users.registered_at, users.avatar_url 
+FROM users 
+WHERE users.email = $1::VARCHAR
+[cached since 371.1s ago] ('qw@example.com',)
+INSERT INTO users (name, email, hashed_password, role, avatar_url) VALUES ($1::VARCHAR, $2::VARCHAR, $3::VARCHAR, $4::userrole, $5::VARCHAR) RETURNING users.id, users.registered_at
+[generated in 0.00055s] ('efewfqef', 'qw@example.com', '$argon2id$v=19$m=65536,t=3,p=4$a6mhK0WiAeMvwqmZacC/TA$WW3+/LT1D3pnuecKNLL77wRn7pRj+zlpRnhr/6WEbCU', 'USER', None)
+COMMIT
+BEGIN (implicit)
+SELECT users.id, users.name, users.email, users.hashed_password, users.role, users.registered_at, users.avatar_url 
+FROM users 
+WHERE users.id = $1::INTEGER
+[generated in 0.00035s] (4,)
+{"event": "Request processed", "method": "POST", "request_id": "unknown", "status_code": 201, "client_ip": "172.20.0.7", "process_time": 210.03362, "path": "/api/v1/auth/register", "level": "info", "timestamp": "2026-03-08T20:25:19.604871Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+BEGIN (implicit)
+SELECT users.id, users.name, users.email, users.hashed_password, users.role, users.registered_at, users.avatar_url 
+FROM users 
+WHERE users.email = $1::VARCHAR
+[cached since 371.3s ago] ('qw@example.com',)
+{"event": "Request processed", "method": "POST", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 89.146214, "path": "/api/v1/auth/login", "level": "info", "timestamp": "2026-03-08T20:25:19.698681Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"user_id": "4", "event": "User not in cache, fetching from DB", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/users/4", "level": "info", "timestamp": "2026-03-08T20:25:19.705956Z", "filename": "user_service.py", "lineno": 28, "func_name": "get_by_id"}
+BEGIN (implicit)
+SELECT users.id, users.name, users.email, users.hashed_password, users.role, users.registered_at, users.avatar_url 
+FROM users 
+WHERE users.id = $1::INTEGER
+[cached since 371.1s ago] (4,)
+{"user_id": "4", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/users/4", "level": "info", "timestamp": "2026-03-08T20:25:19.709806Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 6.407511, "path": "/api/v1/users/4", "level": "info", "timestamp": "2026-03-08T20:25:19.710751Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"user_id": "4", "event": "User found in cache", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.7", "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:25:19.724762Z", "filename": "user_service.py", "lineno": 24, "func_name": "get_by_id"}
+BEGIN (implicit)
+SELECT news.id, news.title, news.content, news.published_at, news.cover_image_url, news.author_id 
+FROM news ORDER BY news.id 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+[cached since 371.1s ago] (100, 0)
+SELECT users.id AS users_id, users.name AS users_name, users.email AS users_email, users.hashed_password AS users_hashed_password, users.role AS users_role, users.registered_at AS users_registered_at, users.avatar_url AS users_avatar_url 
+FROM users 
+WHERE users.id IN ($1::INTEGER, $2::INTEGER)
+[cached since 371.1s ago] (1, 3)
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.7", "process_time": 8.984222, "path": "/api/v1/news/", "level": "info", "timestamp": "2026-03-08T20:25:19.731583Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
+ROLLBACK
+{"event": "Root endpoint called", "method": "GET", "request_id": "unknown", "client_ip": "172.20.0.1", "path": "/", "level": "info", "timestamp": "2026-03-08T20:26:25.614599Z", "filename": "main.py", "lineno": 118, "func_name": "read_root"}
+{"event": "Request processed", "method": "GET", "request_id": "unknown", "status_code": 200, "client_ip": "172.20.0.1", "process_time": 1.670038, "path": "/", "level": "info", "timestamp": "2026-03-08T20:26:25.615779Z", "filename": "main.py", "lineno": 85, "func_name": "structlog_logging_middleware"}
